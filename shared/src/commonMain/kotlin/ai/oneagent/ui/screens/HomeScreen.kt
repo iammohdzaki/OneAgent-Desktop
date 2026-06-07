@@ -245,8 +245,9 @@ fun HomeScreen(
                 verticalArrangement = Arrangement.spacedBy(Dimens.sm)
             ) {
                 items(state.messages, key = { it.id }) { msg ->
+                    val isVisible = msg.content.isNotBlank() || msg.card != null || msg.role == ChatMessage.Role.USER
                     AnimatedVisibility(
-                        visible = true,
+                        visible = isVisible,
                         enter = fadeIn(tween(250)) + slideInVertically(
                             initialOffsetY = { it / 2 },
                             animationSpec = spring(
