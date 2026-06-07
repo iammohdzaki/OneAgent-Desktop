@@ -298,16 +298,7 @@ fun MessageBubble(msg: ChatMessage) {
                         )
                     } else {
                         com.mikepenz.markdown.m3.Markdown(
-                            content = msg.content,
-                            colors = com.mikepenz.markdown.m3.markdownColor(
-                                text = MaterialTheme.colorScheme.onSurface,
-                                codeText = MaterialTheme.colorScheme.onSurfaceVariant,
-                                codeBackground = MaterialTheme.colorScheme.surface
-                            ),
-                            typography = com.mikepenz.markdown.m3.markdownTypography(
-                                text = MaterialTheme.typography.bodyMedium,
-                                code = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace)
-                            )
+                            content = msg.content
                         )
                     }
                 }
