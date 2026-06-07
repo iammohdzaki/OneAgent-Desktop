@@ -305,7 +305,29 @@ fun MessageBubble(msg: ChatMessage) {
                         )
                     } else {
                         com.mikepenz.markdown.m3.Markdown(
-                            content = msg.content
+                            content = msg.content,
+                            colors = com.mikepenz.markdown.m3.markdownColor(
+                                text = MaterialTheme.colorScheme.onSurface,
+                                codeBackground = MaterialTheme.colorScheme.surface,
+                                inlineCodeBackground = MaterialTheme.colorScheme.surface
+                            ),
+                            typography = com.mikepenz.markdown.m3.markdownTypography(
+                                text = MaterialTheme.typography.bodyMedium,
+                                paragraph = MaterialTheme.typography.bodyMedium,
+                                ordered = MaterialTheme.typography.bodyMedium,
+                                bullet = MaterialTheme.typography.bodyMedium,
+                                list = MaterialTheme.typography.bodyMedium,
+                                quote = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic),
+                                code = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                                inlineCode = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                                textLink = androidx.compose.ui.text.TextLinkStyles(
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontWeight = FontWeight.Bold,
+                                        textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline
+                                    ).toSpanStyle()
+                                ),
+                                table = MaterialTheme.typography.bodyMedium
+                            )
                         )
                     }
                 }
