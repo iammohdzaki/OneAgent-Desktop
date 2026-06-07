@@ -90,7 +90,8 @@ fun App(onCloseRequest: () -> Unit = {}) {
                 composable<HomeRoute> {
                     HomeScreen(
                         dlState = dlState,
-                        onRetryDownload = { downloadVm.startDownload() }
+                        onRetryDownload = { downloadVm.startDownload() },
+                        onCloseRequest = onCloseRequest
                     )
                 }
             }

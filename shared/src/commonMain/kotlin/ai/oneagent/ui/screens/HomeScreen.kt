@@ -42,7 +42,8 @@ import org.koin.compose.koinInject
 @Composable
 fun HomeScreen(
     dlState: DownloadUiState,
-    onRetryDownload: () -> Unit
+    onRetryDownload: () -> Unit,
+    onCloseRequest: () -> Unit = {}
 ) {
     val vm: AssistantViewModel = koinInject()
     val state by vm.state.collectAsState()
@@ -93,6 +94,11 @@ fun HomeScreen(
                         actions = {
                             IconButton(onClick = { vm.onIntent(AssistantIntent.NewSession) }) {
                                 Text("↺", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            if (isDesktop) {
+                                IconButton(onClick = onCloseRequest) {
+                                    Text("✕", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
                             }
                         },
                         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
