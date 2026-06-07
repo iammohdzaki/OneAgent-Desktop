@@ -1,0 +1,36 @@
+CREATE TABLE ChatMessage (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    sessionId TEXT NOT NULL,
+    role TEXT NOT NULL,
+    content TEXT NOT NULL,
+    toolName TEXT,
+    createdAt INTEGER NOT NULL
+);
+
+selectBySession:
+SELECT * FROM ChatMessage WHERE sessionId = ? ORDER BY createdAt ASC;
+
+insertMessage:
+INSERT INTO ChatMessage(sessionId, role, content, toolName, createdAt)
+VALUES (?, ?, ?, ?, ?);
+
+updateLastAgentContent:
+UPDATE ChatMessage
+SET content = :content
+WHERE id = (
+    SELECT id FROM ChatMessage 
+    WHERE sessionId = :sessionId AND role = 'AGENT' 
+    ORDER BY createdAt DESC LIMIT 1
+);
+
+deleteSession:
+DELETE FROM ChatMessage WHERE sessionId = ?;
+
+deleteAll:
+DELETE FROM ChatMessage;
+
+selectAllSessions:
+SELECT sessionId, MIN(createdAt) AS startedAt
+FROM ChatMessage
+GROUP BY sessionId
+ORDER BY startedAt DESC;
