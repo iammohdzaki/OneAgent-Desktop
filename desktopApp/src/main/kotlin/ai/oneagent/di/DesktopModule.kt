@@ -12,4 +12,5 @@ val desktopModule = module {
     single<LocalFileManager> { DesktopFileManager() }
     single                   { DriverFactory() }
     single                   { ModelPathProvider() }
+    single<ai.oneagent.performance.SystemPerformanceMonitor> { ai.oneagent.performance.DesktopSystemPerformanceMonitor() }
 }

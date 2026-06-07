@@ -35,6 +35,12 @@ object HomeRoute
 @Serializable
 object DownloadRoute
 
+@Serializable
+object SettingsRoute
+
+@Serializable
+object MemoryManagerRoute
+
 @Composable
 fun App(onCloseRequest: () -> Unit = {}) {
     val downloadVm: DownloadViewModel = koinInject()
@@ -91,7 +97,21 @@ fun App(onCloseRequest: () -> Unit = {}) {
                     HomeScreen(
                         dlState = dlState,
                         onRetryDownload = { downloadVm.startDownload() },
+                        onNavigateSettings = { navController.navigate(SettingsRoute) },
                         onCloseRequest = onCloseRequest
+                    )
+                }
+
+                composable<SettingsRoute> {
+                    ai.oneagent.ui.screens.SettingsScreen(
+                        onNavigateBack = { navController.popBackStack() },
+                        onNavigateMemoryManager = { navController.navigate(MemoryManagerRoute) }
+                    )
+                }
+
+                composable<MemoryManagerRoute> {
+                    ai.oneagent.ui.screens.MemoryManagerScreen(
+                        onNavigateBack = { navController.popBackStack() }
                     )
                 }
             }

@@ -1,0 +1,22 @@
+CREATE TABLE UserMemory (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    key TEXT UNIQUE NOT NULL,
+    value TEXT NOT NULL,
+    timestamp INTEGER NOT NULL
+);
+
+selectAll:
+SELECT *
+FROM UserMemory
+ORDER BY timestamp DESC;
+
+insertOrReplace:
+INSERT OR REPLACE INTO UserMemory(key, value, timestamp)
+VALUES (?, ?, ?);
+
+deleteByKey:
+DELETE FROM UserMemory
+WHERE key = ?;
+
+deleteAll:
+DELETE FROM UserMemory;

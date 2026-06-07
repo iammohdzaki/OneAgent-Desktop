@@ -43,7 +43,8 @@ data class DownloadUiState(
 class DownloadViewModel(
     private val downloader: ModelDownloader,
     private val pathProvider: ModelPathProvider,
-    private val engine: AgentEngine
+    private val engine: AgentEngine,
+    private val memoryRepo: ai.oneagent.data.MemoryRepository
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -74,7 +75,8 @@ class DownloadViewModel(
     private fun initEngine(modelPath: String) {
         scope.launch(Dispatchers.Default) {
             try {
-                engine.initialize(modelPath)
+                val prompt = memoryRepo.buildSystemPrompt()
+                engine.initialize(modelPath, prompt)
                 _state.value = _state.value.copy(engineReady = true)
             } catch (e: Exception) {
                 _state.value = _state.value.copy(error = "Engine init failed: ${e.message}")

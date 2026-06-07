@@ -22,7 +22,8 @@ import kotlinx.coroutines.launch
 
 class AssistantViewModel(
     private val engine: AgentEngine,
-    private val chatRepo: ChatRepository
+    private val chatRepo: ChatRepository,
+    private val memoryRepo: ai.oneagent.data.MemoryRepository
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -115,8 +116,9 @@ class AssistantViewModel(
     private fun newSession() {
         val newId = "session_${System.currentTimeMillis()}"
         reduce { copy(sessionId = newId, messages = emptyList(), lastMetrics = null) }
-        engine.resetSession()
         scope.launch {
+            val prompt = memoryRepo.buildSystemPrompt()
+            engine.resetSession(prompt)
             chatRepo.observeSession(newId).collect { messages ->
                 reduce { copy(messages = messages) }
             }

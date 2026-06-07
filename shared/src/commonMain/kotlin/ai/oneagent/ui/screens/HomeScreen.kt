@@ -13,6 +13,7 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import oneagent.shared.generated.resources.Res
 import oneagent.shared.generated.resources.launcher
 import androidx.compose.foundation.layout.*
@@ -24,6 +25,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.Send
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,6 +50,7 @@ import org.koin.compose.koinInject
 fun HomeScreen(
     dlState: DownloadUiState,
     onRetryDownload: () -> Unit,
+    onNavigateSettings: () -> Unit,
     onCloseRequest: () -> Unit = {}
 ) {
     val vm: AssistantViewModel = koinInject()
@@ -92,12 +100,15 @@ fun HomeScreen(
                             )
                         },
                         actions = {
+                            IconButton(onClick = onNavigateSettings) {
+                                Icon(Icons.Default.Settings, contentDescription = "Settings", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
                             IconButton(onClick = { vm.onIntent(AssistantIntent.NewSession) }) {
-                                Text("↺", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Icon(Icons.Default.Refresh, contentDescription = "New Session", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             if (isDesktop) {
                                 IconButton(onClick = onCloseRequest) {
-                                    Text("✕", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Icon(Icons.Default.Close, contentDescription = "Close", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
                         },
@@ -113,9 +124,13 @@ fun HomeScreen(
                         exit = shrinkVertically() + fadeOut()
                     ) {
                         state.lastMetrics?.let { m ->
+                            val perfVm: ai.oneagent.viewmodel.PerformanceViewModel = koinInject()
+                            perfVm.updateInferenceSpeed(m.tokensPerSecond)
+                            
                             Row(
                                 modifier = Modifier.fillMaxWidth()
                                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                                    .clickable { perfVm.setWindowOpen(true) }
                                     .padding(vertical = 4.dp, horizontal = Dimens.md),
                                 horizontalArrangement = Arrangement.Center,
                                 verticalAlignment = Alignment.CenterVertically
@@ -144,12 +159,14 @@ fun HomeScreen(
                                 .padding(horizontal = Dimens.md, vertical = Dimens.sm),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
+                            Icon(Icons.Default.Warning, contentDescription = "Error", tint = MaterialTheme.colorScheme.onPrimary)
+                            Spacer(Modifier.width(Dimens.sm))
                             Text(
-                                "⚠ $err", style = MaterialTheme.typography.labelSmall,
+                                err, style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.weight(1f)
                             )
-                            TextButton(onClick = { vm.onIntent(AssistantIntent.DismissError) }) {
-                                Text("✕", color = MaterialTheme.colorScheme.onPrimary)
+                            IconButton(onClick = { vm.onIntent(AssistantIntent.DismissError) }) {
+                                Icon(Icons.Default.Close, contentDescription = "Dismiss", tint = MaterialTheme.colorScheme.onPrimary)
                             }
                         }
                     }
@@ -207,11 +224,11 @@ fun HomeScreen(
                                 disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant
                             )
                         ) {
-                            Text(
-                                "↑", style = MaterialTheme.typography.titleMedium,
-                                color = if (isInputEnabled && inputText.isNotBlank()) MaterialTheme.colorScheme.onPrimary
-                                else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                fontWeight = FontWeight.Bold
+                            Icon(
+                                Icons.Default.Send,
+                                contentDescription = "Send",
+                                tint = if (isInputEnabled && inputText.isNotBlank()) MaterialTheme.colorScheme.onPrimary
+                                else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
                             )
                         }
                     }

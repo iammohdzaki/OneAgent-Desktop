@@ -12,7 +12,9 @@ activityCompose = "1.13.0"
 navigationCompose = "2.9.0-beta03"
 material3 = "1.11.0-alpha07"
 markdown = "0.40.0"
+oshi = "6.4.10"
 [libraries]
+oshi-core = { module = "com.github.oshi:oshi-core", version.ref = "oshi" }
 litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", version.ref = "litertlm" }
 litertlm-jvm = { module = "com.google.ai.edge.litertlm:litertlm-jvm", version.ref = "litertlm" }
 

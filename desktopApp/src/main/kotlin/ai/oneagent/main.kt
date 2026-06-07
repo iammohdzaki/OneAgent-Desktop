@@ -10,6 +10,7 @@ import org.jetbrains.compose.resources.painterResource
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -60,6 +61,26 @@ fun main() = application {
             transparent = true
         ) {
             App(onCloseRequest = { isWindowVisible = false })
+        }
+    }
+
+    val perfVm = remember { org.koin.core.context.GlobalContext.get().get<ai.oneagent.viewmodel.PerformanceViewModel>() }
+    val showPerfWindow by perfVm.isWindowOpen.collectAsState()
+
+    if (showPerfWindow) {
+        val perfWindowState = rememberWindowState(
+            position = WindowPosition(Alignment.Center),
+            size = DpSize(800.dp, 600.dp)
+        )
+        Window(
+            onCloseRequest = { perfVm.setWindowOpen(false) },
+            state = perfWindowState,
+            title = "OneAgent - Performance Monitor",
+            icon = iconPainter
+        ) {
+            ai.oneagent.presentation.theme.AppTheme {
+                ai.oneagent.ui.screens.PerformanceMonitorScreen()
+            }
         }
     }
 }

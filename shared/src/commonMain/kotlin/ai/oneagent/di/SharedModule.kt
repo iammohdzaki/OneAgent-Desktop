@@ -30,10 +30,13 @@ val sharedModule = module {
 
     single { ModelDownloader(get()) }
     single<AgentEngine> { LiteRtAgentEngine(get()) }
-    single { AgentToolSet(get()) }
+    single { AgentToolSet(get(), get()) }
     single { AppDatabase(get<ai.oneagent.db.DriverFactory>().createDriver()) }
     single { ChatRepository(get()) }
+    single { ai.oneagent.data.MemoryRepository(get()) }
 
-    factory { AssistantViewModel(get(), get()) }
-    factory { DownloadViewModel(get(), get(), get()) }
+    factory { AssistantViewModel(get(), get(), get()) }
+    factory { DownloadViewModel(get(), get(), get(), get()) }
+    single { ai.oneagent.viewmodel.PerformanceViewModel() }
+    factory { ai.oneagent.viewmodel.MemoryViewModel(get()) }
 }

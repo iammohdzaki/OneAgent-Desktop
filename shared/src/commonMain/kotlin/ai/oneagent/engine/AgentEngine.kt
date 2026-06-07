@@ -15,8 +15,8 @@ data class InferenceMetrics(
 
 interface AgentEngine : AutoCloseable {
     val isReady: StateFlow<Boolean>
-    suspend fun initialize(modelPath: String)
+    suspend fun initialize(modelPath: String, systemPrompt: String? = null)
     fun infer(userText: String): Flow<String>
-    fun resetSession()
+    fun resetSession(systemPrompt: String? = null)
     override fun close()
 }

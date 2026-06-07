@@ -15,6 +15,7 @@ kotlin {
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
+            implementation(compose.materialIconsExtended)
             implementation(libs.compose.ui)
             implementation(libs.compose.components.resources)
             implementation(libs.compose.uiToolingPreview)
@@ -31,6 +32,7 @@ kotlin {
             implementation(libs.litertlm.jvm)
             implementation(libs.sqldelight.jvm.driver)
             implementation(libs.ktor.client.cio)
+            implementation(libs.oshi.core)
             implementation(compose.desktop.currentOs)
         }
         commonTest.dependencies {

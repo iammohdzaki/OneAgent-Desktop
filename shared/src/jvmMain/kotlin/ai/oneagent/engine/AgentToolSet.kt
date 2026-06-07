@@ -1,13 +1,15 @@
 package ai.oneagent.engine
 
 import ai.oneagent.data.LocalFileManager
+import ai.oneagent.data.MemoryRepository
 import com.google.ai.edge.litertlm.Tool
 import com.google.ai.edge.litertlm.ToolParam
 import com.google.ai.edge.litertlm.ToolSet
 import kotlinx.coroutines.runBlocking
 
 actual class AgentToolSet actual constructor(
-    private val fileManager: LocalFileManager
+    private val fileManager: LocalFileManager,
+    private val memoryRepo: MemoryRepository
 ) : ToolSet {
 
     @Tool(description = "Move files of a given extension from source to destination folder")
@@ -98,4 +100,13 @@ actual class AgentToolSet actual constructor(
         @ToolParam(description = "Task title") title: String,
         @ToolParam(description = "Checklist items") items: List<String>
     ): Map<String, Any> = mapOf("uiType" to "CHECKLIST", "title" to title, "items" to items)
+
+    @Tool(description = "Save a fact or preference about the user into persistent memory so you can remember it in future conversations.")
+    fun saveUserFact(
+        @ToolParam(description = "A short, descriptive key for the fact (e.g. 'name', 'favorite_language', 'hobby')") key: String,
+        @ToolParam(description = "The value to remember") value: String
+    ): Map<String, Any> = runBlocking {
+        memoryRepo.saveFact(key, value)
+        mapOf("success" to true, "message" to "Saved $key = $value to memory.")
+    }
 }

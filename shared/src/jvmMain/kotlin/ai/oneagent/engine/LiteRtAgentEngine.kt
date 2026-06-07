@@ -28,7 +28,7 @@ actual class LiteRtAgentEngine actual constructor(
     private val _isReady = MutableStateFlow(false)
     override val isReady: StateFlow<Boolean> = _isReady.asStateFlow()
 
-    override suspend fun initialize(modelPath: String) = withContext(Dispatchers.IO) {
+    override suspend fun initialize(modelPath: String, systemPrompt: String?) = withContext(Dispatchers.IO) {
         println("Model path: $modelPath")
         engine = Engine(
             EngineConfig(
@@ -38,13 +38,12 @@ actual class LiteRtAgentEngine actual constructor(
             )
         )
         engine.initialize()
+        val defaultInstruction = "You are OneAgent, a privacy-first local system agent running on Windows. " +
+                "You help users manage their files and system. " +
+                "Use the available tools to perform file operations when asked."
         conversation = engine.createConversation(
             ConversationConfig(
-                systemInstruction = Contents.of(
-                    "You are OneAgent, a privacy-first local system agent running on Windows. " +
-                    "You help users manage their files and system. " +
-                    "Use the available tools to perform file operations when asked."
-                ),
+                systemInstruction = Contents.of(systemPrompt ?: defaultInstruction),
                 tools = listOf(tool(toolSet)),
                 automaticToolCalling = true
             )
@@ -59,11 +58,11 @@ actual class LiteRtAgentEngine actual constructor(
         }.flowOn(Dispatchers.Default)
     }
 
-    override fun resetSession() {
+    override fun resetSession(systemPrompt: String?) {
         conversation?.close()
         conversation = engine.createConversation(
             ConversationConfig(
-                systemInstruction = Contents.of("You are OneAgent, a privacy-first local system agent."),
+                systemInstruction = Contents.of(systemPrompt ?: "You are OneAgent, a privacy-first local system agent."),
                 tools = listOf(tool(toolSet)),
                 automaticToolCalling = true
             )
